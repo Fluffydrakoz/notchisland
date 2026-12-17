@@ -10,13 +10,17 @@ android {
     defaultConfig {
         applicationId = "com.notchisland"
         minSdk = 28
-        targetSdk = 33
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 34
+        versionCode = 2
+        versionName = "2.0"
     }
 
     buildTypes {
-        release { isMinifyEnabled = false }
+        release {
+            isMinifyEnabled = false
+            // signed with the debug key so the release APK installs directly
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -24,8 +28,4 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
 }
-
-dependencies {
-    implementation("androidx.core:core-ktx:1.13.1")
-    implementation("androidx.dynamicanimation:dynamicanimation:1.0.0")
-}
+// No third-party libraries on purpose: smaller APK, nothing to break.

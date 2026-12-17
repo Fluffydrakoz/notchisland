@@ -1,3 +1,3 @@
 <resources>
-    <string name="a11y_desc">Lets Notch Island draw its animated island on top of the screen, around your camera notch. It does not read your screen.</string>
+    <string name="app_name">Notch Island</string>
 </resources>
